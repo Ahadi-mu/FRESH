@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup</title>
+    <link rel="stylesheet" href="/css/style.css">
+  </head>
+
+  <body>
+
+    <div class="login-box">
+
+      <h2>Create Account</h2>
+
+      <form id="signupForm" action="/signup" method="POST">
+
+        <input type="text" name="username" placeholder="Username" required>
+
+        <input type="password" id="password" name="password" placeholder="Password" required>
+
+        <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+
+        <p id="error" style="color:red;"></p>
+
+        <button type="submit">
+          Signup
+        </button>
+
+      </form>
+
+      <p>
+        Already have account?
+        <a href="/">Login</a>
+      </p>
+
+    </div>
+
+    <script>
+      const form = document.getElementById("signupForm");
+      const password = document.getElementById("password");
+      const confirmPassword = document.getElementById("confirmPassword");
+      const error = document.getElementById("error");
+
+      form.addEventListener("submit", function (e) {
+
+        if (password.value !== confirmPassword.value) {
+          e.preventDefault(); // stop form submit
+          error.textContent = "Passwords do not match!";
+        } else {
+          error.textContent = "Account created successfully";
+        }
+      });
+    </script>
+
+  </body>
+
+</html>

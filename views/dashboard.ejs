@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>FreshMart Dashboard</title>
+
+        <link rel="stylesheet" href="/css/style.css">
+    </head>
+
+    <body>
+
+        <!-- =====================
+   NAVBAR
+========================= -->
+
+        <header class="navbar">
+            <div class="brand">
+
+                <img src="/img/image1.png" alt="logo">
+
+                <h1>FreshMart</h1>
+
+            </div>
+
+            <a href="/sell" style="color: rgb(9, 76, 21);align-items:end;font-weight:bolder;">
+                Make Sale
+            </a>
+
+        </header>
+
+
+        <!-- =========================
+     DASHBOARD CARDS
+========================= -->
+
+        <section class="dashboard">
+
+            <div class="card">
+
+                <h2><%= totalProducts %></h2>
+                    
+                <p>Total Products</p>
+
+            </div>
+
+            <div class="card">
+
+                <h2><%= totalQuantity %></h2>
+                    
+                <p>Total Quantity</p>
+
+            </div>
+
+            <div class="card">
+
+                <h2>UGX<%= totalValue %> </h2>
+
+                <p>Total Stock Value</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+    ADD PRODUCT
+========================= -->
+
+        <section class="form-section">
+
+            <h2>Add Product</h2>
+
+            <form action="/add-product" method="POST">
+
+                <input type="text" name="pdtName" placeholder="Product Name" required>
+
+                <input type="number" name="pdtQty" placeholder="Quantity" required>
+
+                <input type="number" name="price" placeholder="Price" required>
+
+                <button type="submit">
+                    Add Product
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- =========================
+     PRODUCTS TABLE
+========================= -->
+
+        <section class="table-section">
+
+            <h2>Products Table</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Quantity(pcs)</th>
+                        <th>Unit Price(ugx)</th>
+                        <th>Actions</th>
+
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <% products.forEach(product=> { %>
+
+                        <tr>
+                            <td> <%= product.productname %> </td>
+                                
+                            <td><%= product.quantity %></td>
+                                                           
+                            <td> <%= product.price %> </td>
+                                
+                           
+                            <td class="actions">
+
+                                <a href="/edit/<%= product.id %>">
+                                    Edit
+                                </a>
+
+                                <form action="/delete/<%= product.id %>" method="POST">
+
+                                    <button>
+                                        Delete
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                        <% }) %>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </body>
+
+</html>

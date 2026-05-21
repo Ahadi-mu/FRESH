@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Receipt</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="receipt">
+
+  <h2>FRESHMART</h2>
+  <h4>Sales Receipt</h4>
+
+  <p>Date: <%= date %></p>
+  <p>Time: <%= time %></p>
+
+  <br>
+
+  <p>Product: <%= product.productname %></p>
+
+  <p>Price: UGX <%= product.price %></p>
+
+  <p>Quantity: <%= quantity %></p>
+
+  <h3>Total: UGX <%= total %></h3>
+
+  
+
+</div>
+<div class="receipt-actions">
+
+  <button onclick="window.print()" class="print-btn">
+    Print Receipt
+  </button>
+
+  <a href="/dashboard" class="home-link" style="text-decoration: none;">
+    ← Home
+  </a>
+
+  <a href="/sell" class="sell-again-btn" style="text-decoration: none;">
+    Make Another Sale
+  </a>
+
+</div>
